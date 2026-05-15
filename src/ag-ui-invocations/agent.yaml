@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/microsoft/AgentSchema/refs/heads/main/schemas/v1.0/ContainerAgent.yaml
+
+kind: hosted
+name: ag-ui-invocations
+description: |
+    AG-UI protocol over Foundry invocations using Pydantic AI with Azure OpenAI. Streams standard AG-UI events (RUN_STARTED, TEXT_MESSAGE_CONTENT, RUN_FINISHED, etc.) with zero manual event translation.
+metadata:
+    tags:
+        - AI Agent Hosting
+        - AG-UI Protocol
+        - Pydantic AI
+        - Invocations Protocol
+        - Bring Your Own
+protocols:
+    - protocol: invocations
+      version: 1.0.0
+resources:
+    cpu: "0.25"
+    memory: 0.5Gi
+environment_variables:
+    - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
+      value: gpt-4.1-nano
